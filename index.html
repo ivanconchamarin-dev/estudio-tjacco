@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TJACCO · Sala de estudio — Examen de permanencia 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap');
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: #1B2438;
+    font-family: 'Inter', system-ui, sans-serif; color: #EDE6D6;
+  }
+  .serif { font-family: 'Libre Baskerville', Georgia, serif; }
+  header { border-bottom: 1px solid rgba(237,230,214,0.15); padding: 28px 24px 20px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .eyebrow { display:flex; align-items:center; gap:10px; margin-bottom:6px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:#A87C3F; font-weight:600; }
+  h1 { font-size: 30px; margin: 4px 0 12px; color: #F1EAD8; }
+  .meta-row { display:flex; gap:24px; flex-wrap:wrap; align-items:center; }
+  .countdown { font-size:34px; color:#8B2E3C; font-weight:700; }
+  .sub { font-size:13px; opacity:.75; }
+  .score { display:flex; align-items:center; gap:8px; font-size:13px; opacity:.8; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px; }
+  .warn { display:flex; gap:10px; align-items:flex-start; background:rgba(139,46,60,.15); border:1px solid rgba(139,46,60,.4); border-radius:8px; padding:12px 14px; margin-bottom:20px; font-size:12.5px; line-height:1.5; }
+  .controls { display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; }
+  button { font-family:inherit; cursor:pointer; }
+  .mode-btn { display:flex; align-items:center; gap:6px; padding:8px 16px; border-radius:8px; border:1px solid rgba(237,230,214,.2); background:transparent; color:#EDE6D6; font-weight:600; font-size:13px; }
+  .mode-btn.active { background:#A87C3F; color:#1B2438; border-color:#A87C3F; }
+  .reset-btn { margin-left:auto; display:flex; align-items:center; gap:6px; padding:8px 12px; border-radius:8px; border:1px solid rgba(237,230,214,.15); background:transparent; color:#EDE6D6; font-size:12px; opacity:.7; }
+  .cats { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px; }
+  .cat-btn { padding:6px 14px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid rgba(237,230,214,.25); background:transparent; color:#EDE6D6; }
+  .cat-btn.active { border-color: var(--c); background: color-mix(in srgb, var(--c) 20%, transparent); }
+  .card { background:#EDE6D6; color:#1B2438; border-radius:12px; padding:28px; box-shadow:0 8px 30px rgba(0,0,0,.35); border:2px solid #ccc; min-height:320px; position:relative; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:14px; border-radius:999px; padding:3px 10px; border:1px solid #999; }
+  .question { font-size:19px; line-height:1.5; margin-bottom:22px; }
+  .options { display:flex; flex-direction:column; gap:10px; }
+  .opt { text-align:left; padding:12px 14px; border-radius:8px; border:1.5px solid rgba(27,36,56,.15); background:white; font-size:14px; display:flex; justify-content:space-between; align-items:center; color:#1B2438; }
+  .opt:hover:not(:disabled) { border-color:#A87C3F; background:rgba(168,124,63,.1); }
+  .opt.correct { background:#DCEBDD; border-color:#1E5A46; }
+  .opt.wrong { background:#F3D9DC; border-color:#8B2E3C; }
+  .note-box { margin-top:18px; display:flex; gap:12px; align-items:flex-start; }
+  .seal { width:64px; height:64px; border-radius:50%; border:3px solid #1E5A46; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:26px; }
+  .seal.wrong { border-color:#8B2E3C; }
+  .note-text { font-size:13.5px; line-height:1.5; opacity:.85; padding-top:4px; }
+  .flash { cursor:pointer; min-height:200px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:20px 10px; }
+  .flash-hint { font-size:12px; opacity:.5; margin-top:24px; }
+  .flash-answer { font-size:17px; margin-bottom:10px; font-weight:700; }
+  .nav-row { display:flex; justify-content:space-between; align-items:center; margin-top:18px; }
+  .nav-btn { display:flex; align-items:center; gap:6px; padding:9px 16px; border-radius:8px; border:1px solid rgba(237,230,214,.25); background:transparent; color:#EDE6D6; font-size:13px; }
+  .nav-btn.primary { border-color:#A87C3F; background:#A87C3F; color:#1B2438; font-weight:600; }
+  .counter { font-size:12px; opacity:.6; }
+  footer p { font-size:11.5px; opacity:.45; margin-top:32px; line-height:1.6; text-align:center; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">⚖ TJACCO · Examen Anual de Permanencia 2026</div>
+    <h1 class="serif">Sala de estudio</h1>
+    <div class="meta-row">
+      <div><span class="countdown serif" id="days">--</span> <span class="sub" id="hoursLabel">calculando...</span></div>
+      <div class="score" id="score">Aún no respondes ninguna</div>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="warn">⚠️ Temas 3 (positiva confirmativa / negativa ficta) y 4 (litis abierta y cerrada) del temario no vienen desarrollados a fondo en las diapositivas del curso — este banco los cubre con jurisprudencia externa (SCJN/TFJA). Verifícalos contra cualquier material adicional que te compartan.</div>
+
+  <div class="controls">
+    <button class="mode-btn active" id="btnQuiz">📘 Examen de opción múltiple</button>
+    <button class="mode-btn" id="btnFlash">🗂 Flashcards</button>
+    <button class="reset-btn" id="btnReset">↺ Reiniciar</button>
+  </div>
+
+  <div class="cats" id="cats"></div>
+
+  <div class="card" id="card">
+    <div class="tag" id="tag"></div>
+    <div id="cardBody"></div>
+  </div>
+
+  <div class="nav-row">
+    <button class="nav-btn" id="btnPrev">← Anterior</button>
+    <span class="counter" id="counter"></span>
+    <button class="nav-btn primary" id="btnNext">Siguiente →</button>
+  </div>
+
+  <footer>
+    <p>Banco alineado al temario oficial 2026 y a las diapositivas de capacitación (infancia, discapacidad, género, lenguaje inclusivo, criterios de tribunales colegiados, PAE, multas de forma y fondo, remoción de personal FGEO). Los bloques de fictas y litis abierta/cerrada usan jurisprudencia externa por vacío de material. Contrástalo con tus propias notas del curso.</p>
+  </footer>
+</main>
+
+<script>
+const CATEGORIES = [
+  { id: "ddhh", label: "Derechos Humanos", color: "#8B2E3C" },
+  { id: "perspectivas", label: "Infancia · Discapacidad · Género", color: "#1E5A46" },
+  { id: "ficta", label: "Positiva confirmativa / Negativa ficta", color: "#A87C3F" },
+  { id: "litis", label: "Litis abierta y cerrada", color: "#5B3A8E" },
+  { id: "procedimientos", label: "IFR · FGEO · Finanzas", color: "#2E4B6B" },
+];
+
+const QUESTIONS = [
+  { cat:"ddhh", q:"¿Qué convención del sistema interamericano regula específicamente la violencia contra la mujer?", options:["CEDAW","Convención Belém do Pará","Convención Americana de DDHH","Pacto de San José"], a:1, note:"La Convención Interamericana para Prevenir, Sancionar y Erradicar la Violencia contra la Mujer (Belém do Pará) está en la bibliografía de apoyo del temario." },
+  { cat:"ddhh", q:"¿Qué instrumento de la ONU se enfoca en eliminar todas las formas de discriminación contra la mujer?", options:["CEDAW","Convención sobre Derechos del Niño","CDPD","Pacto de Derechos Civiles y Políticos"], a:0, note:"CEDAW = Convención sobre la Eliminación de todas las formas de Discriminación contra la Mujer, listada en la bibliografía oficial." },
+  { cat:"ddhh", q:"La Convención sobre los Derechos de las Personas con Discapacidad (CDPD) entró en vigor en:", options:["1990","2006","2008","2015"], a:2, note:"La CDPD entró en vigor el 3 de mayo de 2008, buscando promover, proteger y asegurar el goce pleno de derechos humanos de las personas con discapacidad." },
+  { cat:"ddhh", q:"Según la CDPD, ¿qué son los 'ajustes razonables'?", options:["Beneficios económicos para personas con discapacidad","Modificaciones y adaptaciones necesarias, sin carga desproporcionada, para garantizar el goce de derechos en igualdad de condiciones","Un trámite exclusivo del ámbito laboral","Sanciones por discriminación"], a:1, note:"Definición literal de la CDPD: adaptaciones necesarias y adecuadas que no impongan una carga desproporcionada, requeridas en un caso particular." },
+  { cat:"ddhh", q:"Un enfoque basado en derechos humanos identifica principalmente:", options:["Solo a las autoridades responsables","A los titulares de derechos y a los titulares de deberes correlativos","Únicamente sanciones aplicables","El presupuesto necesario para su ejercicio"], a:1, note:"El enfoque de derechos humanos identifica a las y los titulares de derechos y aquello a lo que tienen derecho, y a los titulares de deberes con sus obligaciones." },
+  { cat:"ddhh", q:"¿Cuál de estos NO forma parte de la bibliografía de apoyo del temario 2026?", options:["Pacto Internacional de Derechos Económicos, Sociales y Culturales","Convención contra la Tortura y otros Tratos Crueles","Tratado de Libre Comercio de América del Norte","Convención sobre Derechos del Niño"], a:2, note:"El T-MEC no aparece en la bibliografía; los otros tres sí están listados expresamente en el temario oficial." },
+
+  { cat:"perspectivas", q:"El interés superior de la niñez tiene una triple dimensión. ¿Cuáles son?", options:["Civil, penal y administrativa","Derecho sustantivo, principio interpretativo y norma de procedimiento","Federal, estatal y municipal","Preventiva, correctiva y sancionadora"], a:1, note:"La jurisprudencia nacional y comparada coincide en esa triple dimensión: derecho sustantivo, principio interpretativo y norma de procedimiento." },
+  { cat:"perspectivas", q:"¿Qué plantea el principio de autonomía progresiva de NNA?", options:["Que todos los menores de edad tienen la misma capacidad de ejercicio","Que el ejercicio de derechos depende del grado de desarrollo y madurez, no solo de la edad","Que solo los mayores de 12 años pueden ser escuchados","Que los NNA no pueden participar en juicios"], a:1, note:"La capacidad de ejercicio de derechos de NNA depende del desarrollo físico, emocional y psicológico, no únicamente de la edad." },
+  { cat:"perspectivas", q:"¿Cuál es la diferencia entre la perspectiva proteccionista (situación irregular) y la garantista de infancia?", options:["No hay diferencia real","La proteccionista ve a NNA como objetos de protección sin capacidad; la garantista los reconoce como sujetos de derechos","La garantista solo aplica en materia penal","La proteccionista es la vigente actualmente en México"], a:1, note:"El modelo proteccionista históricamente sustituía la voluntad de NNA; el garantista los reconoce como sujetos de derechos con habilidades diferenciadas." },
+  { cat:"perspectivas", q:"¿Quién ejerce la representación originaria de un NNA por regla general?", options:["El Ministerio Público","Madres, padres o personas tutoras","La Procuraduría de Protección, siempre","El juzgador del caso"], a:1, note:"La representación originaria corresponde a madres, padres o tutores por mandato legal; la Procuraduría interviene en coadyuvancia o suplencia." },
+  { cat:"perspectivas", q:"Antes de iniciar un juicio con participación de NNA, ¿qué debe elaborar la persona juzgadora?", options:["Un peritaje psicológico obligatorio","Un diagnóstico inicial sobre la situación y condiciones del NNA","Una consulta pública","Un dictamen médico"], a:1, note:"El diagnóstico inicial es la base para valorar el interés superior y decidir ajustes procesales." },
+  { cat:"perspectivas", q:"Según la LGDNNA (art. 12), toda persona que tenga conocimiento de una violación de derechos de un NNA debe:", options:["Guardar confidencialidad salvo orden judicial","Hacerlo del conocimiento inmediato de las autoridades competentes","Esperar a que la familia lo denuncie","Notificar solo si es servidor público"], a:1, note:"Art. 12 LGDNNA: obligación de informar de inmediato a las autoridades competentes." },
+  { cat:"perspectivas", q:"El modelo de 'prescindencia' frente a la discapacidad se caracteriza por:", options:["Ver la discapacidad como resultado de barreras sociales","Considerar a las personas con discapacidad innecesarias o resultado de causas religiosas/castigo divino","Enfocarse en ajustes razonables","Basarse en la CDPD"], a:1, note:"Situado en la antigüedad clásica y el medioevo: la discapacidad se explicaba por motivos religiosos." },
+  { cat:"perspectivas", q:"El modelo social de discapacidad ubica el origen del 'problema' en:", options:["Las deficiencias individuales de la persona","Las barreras que impone el entorno social","El castigo divino","La necesidad de rehabilitación médica exclusivamente"], a:1, note:"A diferencia del modelo médico/rehabilitador, el modelo social sitúa el origen en las barreras sociales." },
+  { cat:"perspectivas", q:"¿Qué diferencia hay entre igualdad formal (de jure) e igualdad sustantiva (de facto)?", options:["Son sinónimos","La formal exige el mismo trato ante la ley; la sustantiva busca crear condiciones reales de igualdad para grupos en desventaja","La sustantiva solo aplica en materia penal","La formal ya no se usa en el derecho mexicano"], a:1, note:"Igualdad de jure = mismo reconocimiento legal; igualdad de facto = examen de condiciones reales para paridad de oportunidades." },
+  { cat:"perspectivas", q:"Según la tipología vista en el curso, los estereotipos que dictan cómo 'deben' comportarse las personas de un grupo son de dimensión:", options:["Descriptiva","Prescriptiva","Constitutiva","Normativa"], a:1, note:"Los estereotipos prescriptivos imponen roles e identidades, funcionando como normas sociales." },
+  { cat:"perspectivas", q:"¿Qué distingue a un estereotipo de dimensión 'constitutiva'?", options:["Solo describe características de un grupo","Construye la propia categoría social al identificar ciertas características como relevantes","Es siempre positivo","No tiene relación con el poder"], a:1, note:"El estereotipo constitutivo concurre a construir la categoría misma de personas." },
+
+  { cat:"ficta", q:"¿En qué plazo general se configura la negativa ficta si la autoridad no resuelve una petición?", options:["15 días hábiles","30 días naturales","Tres meses (90 días)","Un año"], a:2, note:"Transcurridos tres meses sin respuesta expresa, opera el silencio administrativo, que puede configurar negativa o positiva ficta según la ley aplicable." },
+  { cat:"ficta", q:"¿Cuál es la diferencia esencial entre negativa ficta y positiva (afirmativa) ficta?", options:["No hay diferencia, son sinónimos","Ambas requieren resolución expresa","El silencio administrativo se interpreta como resuelto en sentido negativo o positivo, según lo que la ley disponga","Solo aplican en materia penal"], a:2, note:"Ante el silencio de la autoridad, la ley puede darle efecto negativo o positivo dependiendo del ordenamiento aplicable a cada procedimiento." },
+  { cat:"ficta", q:"Para que se actualice una respuesta ficta impugnable, ¿cuál de estos requisitos NO es necesario?", options:["Que el particular haya formulado una petición ante autoridad competente","Que la autoridad haya omitido resolver en el plazo legal","Que la ley prevea expresamente la consecuencia de respuesta ficta","Que el asunto sea de cuantía superior a cierto monto"], a:3, note:"Los requisitos son: petición formulada, omisión de resolver en plazo, previsión legal expresa, e impugnación oportuna. La cuantía no es requisito." },
+  { cat:"ficta", q:"En un caso real analizado, un recurso de reconsideración sin plazo legal de resolución expreso... ¿genera negativa ficta automáticamente?", options:["Sí, siempre que pasen 90 días","No necesariamente: si la ley del recurso no prevé la configuración de una respuesta ficta, no se actualiza","Solo si lo autoriza el Pleno del Tribunal","Sí, por aplicación supletoria automática"], a:1, note:"Un criterio revisado concluyó que la Ley de Fiscalización Superior de Oaxaca no dispone que la falta de resolución de un recurso de reconsideración configure negativa ficta." },
+  { cat:"ficta", q:"¿Puede la negativa ficta actualizarse en un procedimiento administrativo 'seguido en forma de juicio'?", options:["Nunca, por su propia naturaleza","Es un punto de controversia real: un Tribunal la desechó y un Tribunal Colegiado determinó que sí procedía","Solo si lo pide el Ministerio Público","Solo en materia fiscal federal"], a:1, note:"Caso revisado: el Tribunal desechó la negativa ficta en un procedimiento en forma de juicio, pero un Tribunal Colegiado ordenó admitirla y resolver su legalidad." },
+
+  { cat:"litis", q:"En la litis ABIERTA del juicio de nulidad, el actor puede:", options:["Solo repetir los agravios ya planteados en el recurso administrativo","Plantear conceptos de impugnación novedosos, no planteados en el recurso administrativo previo","Ofrecer cualquier prueba, incluso las que debió exhibir y no exhibió antes","Impugnar únicamente la resolución del recurso, no el acto original"], a:1, note:"La litis abierta permite argumentos y pruebas no planteados ante la autoridad administrativa, a diferencia de la litis cerrada." },
+  { cat:"litis", q:"¿Qué límite tiene la litis abierta respecto a las pruebas, según la jurisprudencia de la SCJN?", options:["Ninguno, se puede ofrecer cualquier prueba en cualquier momento","No es una nueva oportunidad para ofrecer pruebas que debieron exhibirse en el procedimiento de origen o en el recurso","Solo se limita a pruebas documentales","Solo aplica a pruebas periciales"], a:1, note:"La Segunda Sala de la SCJN estableció que la litis abierta no es una segunda oportunidad probatoria si el actor pudo y debió ofrecerlas antes." },
+  { cat:"litis", q:"La litis CERRADA implica que el Tribunal:", options:["Debe estudiar cualquier argumento nuevo del actor sin restricción","Solo puede examinar los conceptos de impugnación ya planteados en el recurso administrativo previo","Nunca puede resolver el fondo del asunto","Se aplica exclusivamente a la materia fiscal federal actual"], a:1, note:"Bajo litis cerrada, no procede examinar argumentos que no se hicieron valer desde el recurso administrativo previo." },
+  { cat:"litis", q:"En 2024, la Primera Sala de la SCJN (A.D.R. 2551/2023) declaró inconstitucional un artículo de la Ley de Procedimiento Contencioso Administrativo de Baja California Sur porque:", options:["Imponía costas judiciales excesivas","Cambiaba de litis abierta a litis cerrada, violando el principio de progresividad","No preveía el juicio en línea","Excluía la materia fiscal"], a:1, note:"La Corte consideró regresivo pasar de un sistema de litis abierta a uno de litis cerrada, restringiendo el acceso efectivo a la justicia." },
+
+  { cat:"procedimientos", q:"¿Qué diferencia hay entre una inscripción preventiva y una definitiva ante el IFR?", options:["No hay diferencia práctica","La preventiva protege provisionalmente un derecho mientras se resuelve una situación pendiente; la definitiva consolida el registro","La definitiva solo aplica a personas morales","La preventiva dura toda la vida del inmueble"], a:1, note:"Caso revisado: ante negativa de inscripción por doble venta, la registradora practicó una inscripción preventiva, luego confirmada en recurso de inconformidad." },
+  { cat:"procedimientos", q:"En el caso de competencia IFR revisado (venta a dos personas distintas), el Tribunal se declaró incompetente porque:", options:["El asunto era de naturaleza fiscal","La naturaleza civil del acto hacía que debiera tramitarse en la vía civil, no administrativa","El actor no tenía legitimación","Había caducado el plazo"], a:1, note:"Para determinar competencia no basta la calidad de la autoridad emisora, sino la naturaleza del acto; al ser materia del Código Civil, correspondía la vía civil." },
+  { cat:"procedimientos", q:"En la FGEO, ¿en qué plazo debe instruirse un acta administrativa a partir de la falta?", options:["24 horas","3 días hábiles","10 días hábiles","30 días naturales"], a:1, note:"El acta administrativa debe instruirse dentro de los 3 días hábiles siguientes a la falta, garantizando audiencia y defensa." },
+  { cat:"procedimientos", q:"¿Procede algún recurso administrativo contra la resolución de la Visitaduría General de la FGEO?", options:["Sí, el de revocación","Sí, el de reconsideración","No procede recurso administrativo contra esa resolución","Solo si lo autoriza el Fiscal General"], a:2, note:"La Visitaduría investiga, substancia y resuelve; contra su resolución no procede recurso administrativo." },
+  { cat:"procedimientos", q:"¿Quién resuelve (impone sanción) en un procedimiento por falta administrativa GRAVE de personal de la FGEO?", options:["El Órgano Interno de Control (OIC)","El Tribunal de Justicia Administrativa","La Visitaduría General","El Ministerio Público"], a:1, note:"El OIC investiga y substancia; la resolución de faltas graves corresponde al Tribunal, que puede imponer destitución, inhabilitación hasta 20 años, sanción económica e indemnización." },
+  { cat:"procedimientos", q:"¿Quién resuelve un procedimiento por falta administrativa NO GRAVE en la FGEO?", options:["El Tribunal de Justicia Administrativa","El Órgano Interno de Control (Contraloría Interna)","La Fiscalía General de la República","El Congreso del Estado"], a:1, note:"Las faltas no graves son investigadas, substanciadas y resueltas por el propio OIC." },
+  { cat:"procedimientos", q:"De los 217 procedimientos ante el TJACCO contra la FGEO (2015-2025), ¿cuántos se identifican como de baja o remoción de personal?", options:["12","35","62","150"], a:2, note:"62 de 217 procedimientos se identifican plenamente como de baja o remoción del personal de la Fiscalía." },
+  { cat:"procedimientos", q:"Según la jurisprudencia sobre garantía de audiencia y multas fiscales, las medidas de apremio:", options:["Requieren garantía de audiencia previa, igual que cualquier acto privativo","No requieren audiencia previa, por ser consecuencia de un desacato a un mandato legítimo y actos accesorios al procedimiento","Solo pueden imponerse con autorización judicial previa","Están prohibidas en materia fiscal estatal"], a:1, note:"Las medidas de apremio no ponen fin al procedimiento; al ser consecuencia del desacato, no opera la garantía de audiencia previa." },
+  { cat:"procedimientos", q:"¿Cuál es la diferencia entre una multa de FONDO y una multa de FORMA en materia fiscal estatal (Oaxaca)?", options:["No hay diferencia, es la misma sanción","La de fondo sanciona la omisión total o parcial en el pago; la de forma sanciona incumplimientos distintos al pago (declaraciones, avisos, documentación)","La de forma es siempre mayor en monto que la de fondo","La de fondo solo aplica a personas morales"], a:1, note:"Arts. 266/267 CFEO (multa de fondo) vs. arts. 268/269/271 CFEO (multa de forma, sobre obligaciones accesorias)." },
+  { cat:"procedimientos", q:"¿Cuál es el primer paso del Procedimiento Administrativo de Ejecución (PAE)?", options:["El remate de bienes","La notificación del mandamiento de ejecución","El embargo de negociaciones","La convocatoria de remate"], a:1, note:"El PAE inicia con la notificación del mandamiento de ejecución, seguido de requerimiento de pago, embargo, avalúo, convocatoria y remate." },
+  { cat:"procedimientos", q:"¿Cuándo se considera 'no localizable' a un contribuyente para efectos de notificación por estrados?", options:["Cuando no contesta el teléfono","Cuando, agotados los intentos de localización en su domicilio fiscal, no se le encuentra o se acredita que el domicilio no existe/no hay actividad","Cuando cambia de estado civil","Automáticamente después de 24 horas de incumplimiento"], a:1, note:"Requiere visitas al domicilio fiscal y actas circunstanciadas conforme al art. 134 CFF." },
+];
+
+let mode = "quiz";
+let activeCat = "all";
+let idx = 0;
+let selected = null;
+let revealed = false;
+let flipped = false;
+let results = {};
+
+const examDate = new Date("2026-07-13T09:00:00").getTime();
+
+function updateCountdown() {
+  const diff = Math.max(0, examDate - Date.now());
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff / 3600000) % 24);
+  document.getElementById('days').textContent = days;
+  document.getElementById('hoursLabel').textContent = `días y ${hours}h para el 13 de julio`;
+}
+updateCountdown();
+setInterval(updateCountdown, 30000);
+
+function getPool() {
+  return activeCat === "all" ? QUESTIONS : QUESTIONS.filter(q => q.cat === activeCat);
+}
+
+function renderCats() {
+  const el = document.getElementById('cats');
+  el.innerHTML = '';
+  const allBtn = document.createElement('button');
+  allBtn.className = 'cat-btn' + (activeCat === 'all' ? ' active' : '');
+  allBtn.style.setProperty('--c', '#EDE6D6');
+  allBtn.textContent = `Todas (${QUESTIONS.length})`;
+  allBtn.onclick = () => { activeCat = 'all'; idx = 0; resetCardState(); renderAll(); };
+  el.appendChild(allBtn);
+  CATEGORIES.forEach(c => {
+    const count = QUESTIONS.filter(q => q.cat === c.id).length;
+    const btn = document.createElement('button');
+    btn.className = 'cat-btn' + (activeCat === c.id ? ' active' : '');
+    btn.style.setProperty('--c', c.color);
+    btn.textContent = `${c.label} (${count})`;
+    btn.onclick = () => { activeCat = c.id; idx = 0; resetCardState(); renderAll(); };
+    el.appendChild(btn);
+  });
+}
+
+function resetCardState() {
+  selected = null; revealed = false; flipped = false;
+}
+
+function renderScore() {
+  const answered = Object.keys(results).length;
+  const correct = Object.values(results).filter(Boolean).length;
+  document.getElementById('score').textContent = answered > 0
+    ? `🏅 ${correct}/${answered} correctas en esta sesión`
+    : 'Aún no respondes ninguna';
+}
+
+function renderCard() {
+  const pool = getPool();
+  const current = pool[idx % pool.length];
+  const catMeta = CATEGORIES.find(c => c.id === current.cat);
+  const card = document.getElementById('card');
+  card.style.borderColor = catMeta.color;
+  const tag = document.getElementById('tag');
+  tag.textContent = catMeta.label;
+  tag.style.color = catMeta.color;
+  tag.style.borderColor = catMeta.color;
+
+  const body = document.getElementById('cardBody');
+  body.innerHTML = '';
+
+  if (mode === 'quiz') {
+    const qEl = document.createElement('p');
+    qEl.className = 'question serif';
+    qEl.textContent = current.q;
+    body.appendChild(qEl);
+
+    const opts = document.createElement('div');
+    opts.className = 'options';
+    current.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt';
+      btn.textContent = opt;
+      if (revealed) {
+        btn.disabled = true;
+        if (i === current.a) btn.classList.add('correct');
+        else if (i === selected) btn.classList.add('wrong');
+      }
+      btn.onclick = () => {
+        if (revealed) return;
+        selected = i;
+        revealed = true;
+        const key = current.cat + '-' + current.q;
+        results[key] = (i === current.a);
+        renderCard();
+        renderScore();
+      };
+      opts.appendChild(btn);
+    });
+    body.appendChild(opts);
+
+    if (revealed) {
+      const noteBox = document.createElement('div');
+      noteBox.className = 'note-box';
+      const seal = document.createElement('div');
+      seal.className = 'seal' + (selected === current.a ? '' : ' wrong');
+      seal.textContent = selected === current.a ? '✓' : '✕';
+      seal.style.color = selected === current.a ? '#1E5A46' : '#8B2E3C';
+      const noteText = document.createElement('p');
+      noteText.className = 'note-text';
+      noteText.textContent = current.note;
+      noteBox.appendChild(seal);
+      noteBox.appendChild(noteText);
+      body.appendChild(noteBox);
+    }
+  } else {
+    const flash = document.createElement('div');
+    flash.className = 'flash';
+    flash.onclick = () => { flipped = !flipped; renderCard(); };
+    if (!flipped) {
+      const qEl = document.createElement('p');
+      qEl.className = 'question serif';
+      qEl.textContent = current.q;
+      const hint = document.createElement('p');
+      hint.className = 'flash-hint';
+      hint.textContent = 'Toca la tarjeta para ver la respuesta';
+      flash.appendChild(qEl);
+      flash.appendChild(hint);
+    } else {
+      const ans = document.createElement('p');
+      ans.className = 'flash-answer serif';
+      ans.style.color = catMeta.color;
+      ans.textContent = current.options[current.a];
+      const note = document.createElement('p');
+      note.className = 'note-text';
+      note.style.maxWidth = '500px';
+      note.textContent = current.note;
+      flash.appendChild(ans);
+      flash.appendChild(note);
+    }
+    body.appendChild(flash);
+  }
+
+  document.getElementById('counter').textContent = `${(idx % pool.length) + 1} / ${pool.length}`;
+}
+
+function renderAll() {
+  renderCats();
+  renderCard();
+  renderScore();
+}
+
+document.getElementById('btnQuiz').onclick = () => {
+  mode = 'quiz'; idx = 0; resetCardState();
+  document.getElementById('btnQuiz').classList.add('active');
+  document.getElementById('btnFlash').classList.remove('active');
+  renderAll();
+};
+document.getElementById('btnFlash').onclick = () => {
+  mode = 'flashcards'; idx = 0; resetCardState();
+  document.getElementById('btnFlash').classList.add('active');
+  document.getElementById('btnQuiz').classList.remove('active');
+  renderAll();
+};
+document.getElementById('btnReset').onclick = () => {
+  results = {}; idx = 0; resetCardState(); renderAll();
+};
+document.getElementById('btnPrev').onclick = () => {
+  const pool = getPool();
+  idx = (idx - 1 + pool.length) % pool.length;
+  resetCardState(); renderCard();
+};
+document.getElementById('btnNext').onclick = () => {
+  const pool = getPool();
+  idx = (idx + 1) % pool.length;
+  resetCardState(); renderCard();
+};
+
+renderAll();
+</script>
+</body>
+</html>
